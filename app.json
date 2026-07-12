@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Mountain Runner",
+    "slug": "mountain-runner",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-audio"
+    ]
+  }
+}
