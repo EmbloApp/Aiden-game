@@ -241,10 +241,8 @@ function BackToAidensGamesButton() {
       pointerEvents="box-none"
       style={{
         position: 'absolute',
-        top: 10,
-        left: 0,
-        right: 0,
-        alignItems: 'center',
+        bottom: 10,
+        left: 10,
         zIndex: 10000,
         elevation: 20,
       }}
