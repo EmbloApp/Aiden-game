@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Linking,
   Modal,
   Pressable,
   StyleSheet,
@@ -230,6 +231,53 @@ const GRAVITY = 1850;
 const JUMP_VELOCITY = -760;
 const START_SPEED = 190;
 const MAX_SPEED = 330;
+
+
+const AIDENS_GAMES_URL = 'https://aiden-games.com.au';
+
+function BackToAidensGamesButton() {
+  return (
+    <View
+      pointerEvents="box-none"
+      style={{
+        position: 'absolute',
+        top: 10,
+        left: 0,
+        right: 0,
+        alignItems: 'center',
+        zIndex: 10000,
+        elevation: 20,
+      }}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Back to Aiden's Games"
+        onPress={() => {
+          void Linking.openURL(AIDENS_GAMES_URL);
+        }}
+        style={{
+          backgroundColor: 'rgba(7, 21, 47, 0.94)',
+          borderWidth: 2,
+          borderColor: '#FFFFFF',
+          borderRadius: 8,
+          paddingHorizontal: 14,
+          paddingVertical: 7,
+        }}
+      >
+        <Text
+          style={{
+            color: '#FFFFFF',
+            fontSize: 13,
+            fontWeight: '900',
+            letterSpacing: 0.5,
+          }}
+        >
+          ← AIDEN'S GAMES
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
 
 function makeInitialState(bestScore = 0): GameState {
   return {
@@ -1612,6 +1660,8 @@ if (game.runnerY > 0) {
           </View>
         )}
       </Pressable>
+
+      <BackToAidensGamesButton />
 
       <SoccerChallenge
         enabled={
